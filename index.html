@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAS Ganjil TIK Kelas IV</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#eef2f7;color:#172033}
+.container{max-width:950px;margin:25px auto;padding:0 15px}
+.header{background:#102a43;border-radius:14px;overflow:hidden;margin-bottom:20px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.brand{display:flex;align-items:center;justify-content:center;gap:25px;padding:18px 25px;border-bottom:4px solid #d4af37}
+.logo-img{width:72px;height:72px;object-fit:contain;flex-shrink:0}
+.header-title{text-align:center;flex:1;color:white}
+.header-title h1{margin:0;font-size:22px;letter-spacing:.5px}
+.header-title h2{margin:6px 0;font-size:18px;font-weight:bold}
+.header-title p{margin:0;font-size:14px;color:#e8edf3}
+.card{background:white;border-radius:16px;padding:25px;margin-bottom:20px;box-shadow:0 4px 18px rgba(0,0,0,.07)}
+.welcome{text-align:center}.welcome h2{margin-top:0;color:#102a43}#welcomeName{color:#1769aa}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.info-box{background:#f3f6fa;border:1px solid #e1e7ee;border-radius:12px;padding:15px;text-align:center}
+.info-box strong{display:block;font-size:24px;color:#102a43}.info-box span{font-size:13px;color:#666}
+.status-jadwal{background:#e8f1fb;border:1px solid #bcd6f0;border-radius:10px;padding:12px 15px;margin:15px 0;font-size:14px;line-height:1.5;text-align:center}
+.form-group{margin-bottom:17px}.form-group label{display:block;font-weight:bold;margin-bottom:7px}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid #ccd5df;border-radius:9px;font-size:15px;font-family:inherit}
+input[readonly],select:disabled{background:#f1f3f5;color:#333}
+.btn{border:none;padding:13px 25px;border-radius:9px;font-size:15px;font-weight:bold;cursor:pointer}
+.btn-primary{background:#102a43;color:white}.btn-primary:hover{background:#0b2033}
+.btn-success{background:#18794e;color:white}.btn-success:hover{background:#12613e}
+.btn:disabled{background:#9aa5b1;cursor:not-allowed}
+.progress-area{margin-bottom:20px}
+.progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;flex-wrap:wrap}
+.timer{font-size:20px;font-weight:bold;color:#102a43;background:#f3f6fa;border:1px solid #d6dfe8;border-radius:9px;padding:6px 14px;font-variant-numeric:tabular-nums}
+.timer.kritis{color:#c0392b;border-color:#e6b0aa;background:#fdedec}
+.progress-info{display:flex;justify-content:space-between;font-size:14px;margin-bottom:7px}
+.progress-bar{width:100%;height:9px;background:#dce3ea;border-radius:10px;overflow:hidden}
+.progress-fill{height:100%;width:0%;background:#102a43;transition:.3s}
+.bacaan{background:#fdf8e8;border:1px solid #ecdca3;border-radius:12px;padding:18px;margin-bottom:17px;line-height:1.7}
+.bacaan p{margin:0 0 12px}.bacaan p:last-child{margin-bottom:0}
+.gambar-soal{text-align:center;margin:12px 0}
+.gambar-soal img{max-width:100%;height:auto}
+.question{background:#f8fafc;border:1px solid #e0e6ed;border-radius:12px;padding:18px;margin-bottom:17px}
+.question-title{font-weight:bold;margin-bottom:13px;line-height:1.7}
+.petunjuk{font-size:14px;color:#555;margin:0 0 12px}
+.option{display:block;padding:9px 10px;margin:5px 0;border-radius:7px;cursor:pointer;line-height:1.5}
+.option:hover{background:#edf2f7}.option input{width:auto;margin-right:8px}
+.result-box{text-align:center}.score{font-size:55px;font-weight:bold;color:#102a43;margin:10px 0}
+.result-detail{background:#f4f7fa;border-radius:12px;padding:18px;margin-top:20px}.result-detail p{margin:8px 0}
+.review-item{border:1px solid #dce3ea;border-radius:10px;padding:15px;margin-bottom:12px}
+.gagal{background:#fdedec;border:1px solid #e6b0aa;color:#922b21;border-radius:10px;padding:14px;margin-top:18px;line-height:1.5;display:none}
+.page{display:none}.page.active{display:block}
+@media(max-width:650px){
+.container{margin-top:10px}.brand{gap:8px;padding:15px 10px}.logo-img{width:55px;height:55px}
+.header-title h1{font-size:15px}.header-title h2{font-size:13px}.header-title p{font-size:10px}
+.info-grid{grid-template-columns:1fr}.card{padding:18px}
+}
+#securityWarning{
+  display:none;position:fixed;left:50%;top:18px;transform:translateX(-50%);
+  z-index:99998;background:#fff3cd;color:#664d03;border:1px solid #ffecb5;
+  border-radius:12px;padding:13px 18px;box-shadow:0 6px 20px rgba(0,0,0,.18);
+  width:min(92%,520px);text-align:center;font-weight:bold;line-height:1.4;
+}
+</style>
+</head>
+<body>
+
+<div id="securityWarning">⚠️ Jangan keluar dari halaman ujian. Jika keluar, ujian akan dijeda sampai dibuka guru.</div>
+
+<div class="container">
+
+<div class="header">
+<div class="brand">
+<img src="logo-lamongan.png" class="logo-img" alt="Logo Lamongan">
+<div class="header-title">
+<h1>SUMATIF AKHIR SEMESTER GANJIL</h1>
+<h2>SDN 1 SENDANGREJO</h2>
+<p>TAHUN PELAJARAN 2026/2027</p>
+</div>
+<img src="logo-sekolah.png" class="logo-img" alt="Logo SDN 1 Sendangrejo">
+</div>
+</div>
+
+<!-- HALAMAN MULAI -->
+<div id="startPage" class="page active">
+<div class="card welcome">
+<h2>Selamat Datang, <span id="welcomeName">Peserta Didik!</span></h2>
+<p>Silakan pilih nomor absen untuk melanjutkan ujian.</p>
+</div>
+<div class="card">
+<div class="info-grid">
+<div class="info-box"><strong>20</strong><span>Pilihan Ganda</span></div>
+<div class="info-box"><strong>5</strong><span>PG Kompleks</span></div>
+<div class="info-box"><strong>5</strong><span>Uraian</span></div>
+</div>
+
+<div class="status-jadwal">Waktu pengerjaan: <b>90 menit</b>. Timer mulai berjalan saat kamu menekan MULAI UJIAN.</div>
+
+<div class="form-group">
+<label for="absen">No. Absen</label>
+<select id="absen" onchange="pilihAbsen()">
+<option value="">-- Pilih No. Absen --</option>
+<option value="1">1</option><option value="2">2</option><option value="3">3</option>
+<option value="4">4</option><option value="5">5</option><option value="6">6</option>
+<option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option>
+</select>
+</div>
+
+<div class="form-group">
+<label for="nama">Nama Lengkap</label>
+<input type="text" id="nama" readonly placeholder="Nama akan muncul otomatis">
+</div>
+
+<div class="form-group">
+<label for="kelas">Kelas / Fase</label>
+<select id="kelas" disabled><option value="IV / B">IV / B</option></select>
+</div>
+
+<div class="form-group">
+<label for="mapel">Mata Pelajaran</label>
+<select id="mapel" disabled><option value="Teknologi Informasi dan Komunikasi">Teknologi Informasi dan Komunikasi</option></select>
+</div>
+
+<div style="text-align:center;margin-top:25px;">
+<button id="btnMulai" class="btn btn-primary" onclick="mulaiUjian()">MULAI UJIAN</button>
+</div>
+</div>
+</div>
+
+<!-- HALAMAN UJIAN -->
+<div id="examPage" class="page">
+<div class="card">
+<div class="progress-area">
+<div class="progress-top">
+<span style="font-size:14px;color:#555">Sisa waktu</span>
+<div class="timer" id="timer">01:30:00</div>
+</div>
+<div class="progress-info">
+<span id="progressText">0 / 30 soal terjawab</span><span>Progress</span>
+</div>
+<div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+</div>
+
+<form id="examForm" onsubmit="return false">
+
+<h2>I. Pilihan Ganda</h2>
+<p class="petunjuk">Pilihlah satu jawaban yang paling benar!</p>
+
+<div class="question"><div class="question-title">
+1. Perhatikan gambar berikut!
+</div>
+<div class="gambar-soal">
+<img src="tik-soal1.jpg" alt="Gambar yang termasuk file">
+</div>
+<div class="question-title" style="margin-top:0">
+File yang termasuk gambar ditunjukkan nomor ....
+</div>
+<label class="option"><input type="radio" name="q1" value="A">A. (1) dan (2)</label>
+<label class="option"><input type="radio" name="q1" value="B">B. (1) dan (4)</label>
+<label class="option"><input type="radio" name="q1" value="C">C. (2) dan (3)</label>
+<label class="option"><input type="radio" name="q1" value="D">D. (2) dan (4)</label>
+</div>
+
+<div class="question"><div class="question-title">
+2. Contoh alamat e-mail adalah ....
+</div>
+<label class="option"><input type="radio" name="q2" value="A">A. aji2006.com</label>
+<label class="option"><input type="radio" name="q2" value="B">B. aji2006=com</label>
+<label class="option"><input type="radio" name="q2" value="C">C. aji2006.ermail.com</label>
+<label class="option"><input type="radio" name="q2" value="D">D. aji2006@ermail.com</label>
+</div>
+
+<div class="question"><div class="question-title">
+3. Salah satu cara yang dapat dilakukan untuk menjaga kesehatan ketika menggunakan komputer adalah ....
+</div>
+<label class="option"><input type="radio" name="q3" value="A">A. menggunakan komputer di ruangan yang remang-remang</label>
+<label class="option"><input type="radio" name="q3" value="B">B. meletakkan layar komputer sejauh mungkin</label>
+<label class="option"><input type="radio" name="q3" value="C">C. mengatur agar layar tampak sangat terang</label>
+<label class="option"><input type="radio" name="q3" value="D">D. mengistirahatkan mata setiap 20 menit</label>
+</div>
+
+<div class="question"><div class="question-title">
+4. Berikut ini yang termasuk perangkat masukan (input) adalah ....
+</div>
+<label class="option"><input type="radio" name="q4" value="A">A. Printer</label>
+<label class="option"><input type="radio" name="q4" value="B">B. Speaker</label>
+<label class="option"><input type="radio" name="q4" value="C">C. Keyboard</label>
+<label class="option"><input type="radio" name="q4" value="D">D. Monitor</label>
+</div>
+
+<div class="question"><div class="question-title">
+5. Untuk membuat folder baru di komputer, langkah yang tepat adalah ....
+</div>
+<label class="option"><input type="radio" name="q5" value="A">A. Klik kanan pada area kosong, pilih New, lalu pilih Folder</label>
+<label class="option"><input type="radio" name="q5" value="B">B. Klik dua kali pada sebuah file</label>
+<label class="option"><input type="radio" name="q5" value="C">C. Menekan tombol Delete</label>
+<label class="option"><input type="radio" name="q5" value="D">D. Menekan tombol Shift</label>
+</div>
+
+<div class="question"><div class="question-title">
+6. Untuk mengganti nama sebuah file, kita dapat ....
+</div>
+<label class="option"><input type="radio" name="q6" value="A">A. Menghapus file lalu membuat ulang file tersebut</label>
+<label class="option"><input type="radio" name="q6" value="B">B. Menekan tombol Print</label>
+<label class="option"><input type="radio" name="q6" value="C">C. Mematikan komputer terlebih dahulu</label>
+<label class="option"><input type="radio" name="q6" value="D">D. Klik kanan pada file, lalu pilih Rename</label>
+</div>
+
+<div class="question"><div class="question-title">
+7. Tombol pada keyboard yang digunakan untuk menghapus file atau folder yang dipilih adalah ....
+</div>
+<label class="option"><input type="radio" name="q7" value="A">A. Enter</label>
+<label class="option"><input type="radio" name="q7" value="B">B. Delete</label>
+<label class="option"><input type="radio" name="q7" value="C">C. Shift</label>
+<label class="option"><input type="radio" name="q7" value="D">D. Tab</label>
+</div>
+
+<div class="question"><div class="question-title">
+8. Agar file mudah dicari kembali, sebaiknya file disimpan ....
+</div>
+<label class="option"><input type="radio" name="q8" value="A">A. Di sembarang tempat</label>
+<label class="option"><input type="radio" name="q8" value="B">B. Di dalam folder yang diberi nama sesuai isinya</label>
+<label class="option"><input type="radio" name="q8" value="C">C. Di desktop tanpa folder</label>
+<label class="option"><input type="radio" name="q8" value="D">D. Di dalam file lain</label>
+</div>
+
+<div class="question"><div class="question-title">
+9. Sikap yang tepat saat menggunakan komputer adalah ....
+</div>
+<label class="option"><input type="radio" name="q9" value="A">A. Makan dan minum di dekat komputer</label>
+<label class="option"><input type="radio" name="q9" value="B">B. Menekan semua tombol untuk mencoba</label>
+<label class="option"><input type="radio" name="q9" value="C">C. Duduk dengan posisi tegak dan menjaga jarak yang sesuai dari layar</label>
+<label class="option"><input type="radio" name="q9" value="D">D. Membuka file milik orang lain tanpa izin</label>
+</div>
+
+<div class="question"><div class="question-title">
+10. Cara yang benar untuk mematikan komputer adalah ....
+</div>
+<label class="option"><input type="radio" name="q10" value="A">A. Memilih Shut down melalui menu Start</label>
+<label class="option"><input type="radio" name="q10" value="B">B. Mencabut kabel listrik secara langsung</label>
+<label class="option"><input type="radio" name="q10" value="C">C. Menutup layar monitor saja</label>
+<label class="option"><input type="radio" name="q10" value="D">D. Membiarkan komputer menyala terus</label>
+</div>
+
+<div class="question"><div class="question-title">
+11. Jaringan komputer adalah ....
+</div>
+<label class="option"><input type="radio" name="q11" value="A">A. Satu komputer dengan banyak monitor</label>
+<label class="option"><input type="radio" name="q11" value="B">B. Program untuk mengetik dokumen</label>
+<label class="option"><input type="radio" name="q11" value="C">C. Perangkat untuk mencetak gambar</label>
+<label class="option"><input type="radio" name="q11" value="D">D. Kumpulan komputer yang saling terhubung untuk berbagi data</label>
+</div>
+
+<div class="question"><div class="question-title">
+12. Internet adalah ....
+</div>
+<label class="option"><input type="radio" name="q12" value="A">A. Jaringan komputer yang sangat luas dan menghubungkan jutaan komputer di seluruh dunia</label>
+<label class="option"><input type="radio" name="q12" value="B">B. Aplikasi untuk mengolah kata</label>
+<label class="option"><input type="radio" name="q12" value="C">C. Perangkat keras untuk menyimpan data</label>
+<label class="option"><input type="radio" name="q12" value="D">D. Folder untuk menyimpan foto</label>
+</div>
+
+<div class="question"><div class="question-title">
+13. Perhatikan pernyataan berikut tentang jaringan komputer!<br><br>
+(1) Setiap komputer dihubungkan ke satu perangkat pusat.<br>
+(2) Perangkat pusat tersebut berfungsi sebagai penghubung antarkomputer.<br>
+(3) Perangkat pusat yang dimaksud adalah printer.<br><br>
+Pernyataan yang benar adalah ....
+</div>
+<label class="option"><input type="radio" name="q13" value="A">A. (1) saja</label>
+<label class="option"><input type="radio" name="q13" value="B">B. (1) dan (2)</label>
+<label class="option"><input type="radio" name="q13" value="C">C. (2) dan (3)</label>
+<label class="option"><input type="radio" name="q13" value="D">D. (1), (2), dan (3)</label>
+</div>
+
+<div class="question"><div class="question-title">
+14. Agar data tidak hilang jika komputer rusak, sebaiknya kita ....
+</div>
+<label class="option"><input type="radio" name="q14" value="A">A. Menyimpan data hanya di satu tempat</label>
+<label class="option"><input type="radio" name="q14" value="B">B. Membagikan password kepada semua teman</label>
+<label class="option"><input type="radio" name="q14" value="C">C. Menghapus data lama tanpa cadangan</label>
+<label class="option"><input type="radio" name="q14" value="D">D. Membuat cadangan (backup) data secara berkala</label>
+</div>
+
+<div class="question"><div class="question-title">
+15. Cara paling tepat untuk melindungi komputer dari virus adalah ....
+</div>
+<label class="option"><input type="radio" name="q15" value="A">A. Membuka semua email dari orang yang tidak dikenal</label>
+<label class="option"><input type="radio" name="q15" value="B">B. Memasang dan memperbarui antivirus</label>
+<label class="option"><input type="radio" name="q15" value="C">C. Mengunduh program bajakan</label>
+<label class="option"><input type="radio" name="q15" value="D">D. Membiarkan komputer tanpa perlindungan</label>
+</div>
+
+<div class="question"><div class="question-title">
+16. Password yang paling kuat adalah ....
+</div>
+<label class="option"><input type="radio" name="q16" value="A">A. 123456</label>
+<label class="option"><input type="radio" name="q16" value="B">B. Nama panggilan sendiri</label>
+<label class="option"><input type="radio" name="q16" value="C">C. Kombinasi huruf besar, huruf kecil, angka, dan simbol</label>
+<label class="option"><input type="radio" name="q16" value="D">D. Tanggal lahir</label>
+</div>
+
+<div class="question"><div class="question-title">
+17. Jika ada pesan dari orang tidak dikenal yang meminta data pribadi, sikap yang tepat adalah ....
+</div>
+<label class="option"><input type="radio" name="q17" value="A">A. Memberikan data karena takut</label>
+<label class="option"><input type="radio" name="q17" value="B">B. Tidak membalas dan memberi tahu orang tua atau guru</label>
+<label class="option"><input type="radio" name="q17" value="C">C. Membagikan pesan itu kepada teman</label>
+<label class="option"><input type="radio" name="q17" value="D">D. Langsung mengklik tautan yang dikirim</label>
+</div>
+
+<div class="question"><div class="question-title">
+18. Diagram yang tepat digunakan untuk membandingkan jumlah data antarkategori adalah ....
+</div>
+<label class="option"><input type="radio" name="q18" value="A">A. Diagram batang</label>
+<label class="option"><input type="radio" name="q18" value="B">B. Surat resmi</label>
+<label class="option"><input type="radio" name="q18" value="C">C. Puisi</label>
+<label class="option"><input type="radio" name="q18" value="D">D. Cerpen</label>
+</div>
+
+<div class="question"><div class="question-title">
+19. Data jumlah siswa kelas IV yang menyukai hobi adalah sebagai berikut: Membaca 12 siswa, Menggambar 8 siswa, Sepak bola 15 siswa, dan Menyanyi 5 siswa. Hobi yang paling banyak diminati adalah ....
+</div>
+<label class="option"><input type="radio" name="q19" value="A">A. Membaca</label>
+<label class="option"><input type="radio" name="q19" value="B">B. Menggambar</label>
+<label class="option"><input type="radio" name="q19" value="C">C. Sepak bola</label>
+<label class="option"><input type="radio" name="q19" value="D">D. Menyanyi</label>
+</div>
+
+<div class="question"><div class="question-title">
+20. Diagram yang paling tepat untuk menunjukkan bagian dari keseluruhan dalam bentuk persentase adalah ....
+</div>
+<label class="option"><input type="radio" name="q20" value="A">A. Diagram lingkaran</label>
+<label class="option"><input type="radio" name="q20" value="B">B. Diagram batang</label>
+<label class="option"><input type="radio" name="q20" value="C">C. Tabel data</label>
+<label class="option"><input type="radio" name="q20" value="D">D. Gambar kartun</label>
+</div>
+
+<h2>II. Pilihan Ganda Kompleks</h2>
+<p class="petunjuk">Pilihlah dua atau lebih jawaban yang benar dengan memberi tanda centang (✓)!</p>
+
+<div class="question"><div class="question-title">
+21. Manakah yang termasuk perangkat keras (hardware)?
+</div>
+<label class="option"><input type="checkbox" name="q21" value="A">A. Monitor</label>
+<label class="option"><input type="checkbox" name="q21" value="B">B. Microsoft Word</label>
+<label class="option"><input type="checkbox" name="q21" value="C">C. Mouse</label>
+<label class="option"><input type="checkbox" name="q21" value="D">D. Sistem operasi Windows</label>
+</div>
+
+<div class="question"><div class="question-title">
+22. Manakah yang termasuk perangkat lunak (software)?
+</div>
+<label class="option"><input type="checkbox" name="q22" value="A">A. Printer</label>
+<label class="option"><input type="checkbox" name="q22" value="B">B. Microsoft Word</label>
+<label class="option"><input type="checkbox" name="q22" value="C">C. Sistem operasi Windows</label>
+<label class="option"><input type="checkbox" name="q22" value="D">D. Flashdisk</label>
+</div>
+
+<div class="question"><div class="question-title">
+23. Manakah sikap yang tepat saat menggunakan komputer?
+</div>
+<label class="option"><input type="checkbox" name="q23" value="A">A. Menjaga kebersihan tangan sebelum mengoperasikan komputer</label>
+<label class="option"><input type="checkbox" name="q23" value="B">B. Memegang layar monitor dengan keras</label>
+<label class="option"><input type="checkbox" name="q23" value="C">C. Mengatur posisi duduk yang tegak</label>
+<label class="option"><input type="checkbox" name="q23" value="D">D. Menekan tombol sembarangan</label>
+</div>
+
+<div class="question"><div class="question-title">
+24. Manakah yang termasuk manfaat jaringan komputer?
+</div>
+<label class="option"><input type="checkbox" name="q24" value="A">A. Berbagi file antarkomputer</label>
+<label class="option"><input type="checkbox" name="q24" value="B">B. Berbagi printer</label>
+<label class="option"><input type="checkbox" name="q24" value="C">C. Membuat komputer tidak memerlukan listrik</label>
+<label class="option"><input type="checkbox" name="q24" value="D">D. Mempercepat penyebaran virus</label>
+</div>
+
+<div class="question"><div class="question-title">
+25. Manakah sikap bijak dalam menggunakan internet?
+</div>
+<label class="option"><input type="checkbox" name="q25" value="A">A. Tidak mudah percaya pada kabar bohong</label>
+<label class="option"><input type="checkbox" name="q25" value="B">B. Membagikan data pribadi kepada orang asing</label>
+<label class="option"><input type="checkbox" name="q25" value="C">C. Menjaga kerahasiaan password</label>
+<label class="option"><input type="checkbox" name="q25" value="D">D. Mengunduh file dari sumber yang tidak jelas</label>
+</div>
+
+<h2>III. Uraian</h2>
+<p class="petunjuk">Jawablah pertanyaan berikut dengan jelas dan lengkap!</p>
+
+<div class="question"><div class="question-title">
+26. Apa perbedaan file dan folder?
+</div><textarea name="q26" rows="5"></textarea></div>
+
+<div class="question"><div class="question-title">
+27. Apa perbedaan hardware dan software?
+</div><textarea name="q27" rows="5"></textarea></div>
+
+<div class="question"><div class="question-title">
+28. Jelaskan perbedaan antara jaringan komputer dan internet!
+</div><textarea name="q28" rows="5"></textarea></div>
+
+<div class="question"><div class="question-title">
+29. Sebutkan dua cara melindungi data dan file dari kehilangan atau kerusakan!
+</div><textarea name="q29" rows="5"></textarea></div>
+
+<div class="question"><div class="question-title">
+30. Sebutkan dua tindakan yang dapat kamu lakukan agar aman saat menggunakan internet!
+</div><textarea name="q30" rows="5"></textarea></div>
+
+<div style="text-align:center;margin-top:30px;">
+<button type="button" class="btn btn-success" onclick="kumpulkanUjian()">KUMPULKAN JAWABAN</button>
+</div>
+</form>
+</div>
+</div>
+
+<!-- HALAMAN HASIL -->
+<div id="resultPage" class="page">
+<div class="card result-box">
+<h2>Ujian Selesai 🎉</h2>
+<p id="resultName"></p>
+<div class="score" id="finalScore">0</div>
+<p>Nilai Akhir</p>
+<div class="result-detail">
+<p><strong>Pilihan Ganda:</strong> <span id="pgBenar"></span> / 20 benar &nbsp;→&nbsp; <span id="nilaiPG"></span> / 60</p>
+<p><strong>PG Kompleks:</strong> <span id="pgkNilai"></span> / 20</p>
+<p><strong>Uraian:</strong> <span id="uraianNilai"></span> / 20</p>
+</div>
+<div class="gagal" id="pesanGagal">
+Jawaban belum berhasil terkirim ke guru. Jangan tutup halaman ini. Periksa koneksi internet, lalu tekan tombol di bawah untuk mengirim ulang.
+<br><br>
+<button class="btn btn-primary" onclick="kirimUlang()">KIRIM ULANG</button>
+</div>
+<br>
+<button class="btn btn-primary" onclick="kembaliKeAwal()">KEMBALI KE HALAMAN AWAL</button>
+</div>
+<div class="card"><h2>Jawaban Kamu</h2><div id="review"></div></div>
+</div>
+
+</div>
+
+<script>
+const ENDPOINT_NILAI="https://script.google.com/macros/s/AKfycbzdk-LqdWO9p0Bv_tO-VCVXsW3B3-bQg5zl0HvjthhVysq5IOH13BbDXiU62IoN95GtOw/exec";
+const PASSWORD_GURU="adjiii";
+const MAPEL="Teknologi Informasi dan Komunikasi";
+
+// Waktu pengerjaan: 90 menit
+const DURASI_MS=90*60*1000;
+
+const siswa={
+"1":"Achmad Naufal Putra Yulianto",
+"2":"Aldo Syarul Ramdhan",
+"3":"Danish Raffa Faizan",
+"4":"Fabian Arrafif",
+"5":"Meli Anggraini",
+"6":"Muhammad Daffa Al Baihaqi",
+"7":"Nadhira Azkadina Putri",
+"8":"Nur Azizah",
+"9":"Raffasya Ali Alfarizqi",
+"10":"Assyfa Putri Zahrany"
+};
+
+const kunciPG={
+q1:"B",q2:"D",q3:"D",q4:"",q5:"",q6:"D",q7:"B",q8:"B",q9:"C",q10:"A",
+q11:"D",q12:"A",q13:"B",q14:"D",q15:"B",q16:"C",q17:"B",q18:"A",q19:"C",q20:"A"
+};
+
+const kunciPGK={
+q21:["A","C"],q22:["B","C"],q23:["A","C"],q24:["A","B"],q25:["A","C"]
+};
+
+/* Rubrik uraian: tiap pola = satu poin kunci.
+   Semua poin cocok = 4; separuh atau lebih = 2; sebagian kecil = 1; kosong = 0. */
+const RUBRIK_URAIAN={
+q26:[
+  /\b(menyimpan|mengelola)\b/,
+  /\b(informasi|pekerjaan|software|program)\b/
+],
+q27:[
+  /\b(perangkat|dilihat|mata|fisik|keras)\b/,
+  /\b(perintah|dijalankan|komputer|perangkat|lunak)\b/
+],
+q28:[
+  /\bjaringan\b/,
+  /\binternet\b/,
+  /\b(luas|seluruh dunia|dunia|global)\b/,
+  /\b(terhubung|hubung|saling)\b/
+],
+q29:[
+  /\b(backup|cadangan|salin|menyalin)\b/,
+  /\b(antivirus|virus)\b/,
+  /\b(password|kata sandi|sandi)\b/,
+  /\b(cloud|flashdisk|hardisk|hard disk)\b/
+],
+q30:[
+  /\b(data pribadi|identitas|alamat|nomor telepon)\b/,
+  /\b(password|kata sandi|sandi)\b/,
+  /\b(tidak|jangan)\s+(mudah\s+)?(percaya|membalas|mengklik|membagikan|memberikan)\b/,
+  /\b(orang tua|guru|dewasa)\b/
+]
+};
+
+let absenAktif="";
+let ujianAktif=false;
+let ujianTerkunci=false;
+let sedangMengumpulkan=false;
+let deadline=0;
+let timerId=null;
+let dataKirim=null;
+
+/* ---------- penyimpanan lokal (aman bila diblokir) ---------- */
+/* Prefix "tik_" dipakai agar tidak bentrok dengan ujian mapel lain di browser yang sama */
+function kunciLS(jenis,absen){return `tik_${jenis}_${absen}`}
+function simpan(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function ambil(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function hapus(k){try{localStorage.removeItem(k)}catch(e){}}
+
+/* ---------- pilih absen ---------- */
+function pilihAbsen(){
+  const absen=document.getElementById("absen").value;
+  const nama=document.getElementById("nama");
+  const welcome=document.getElementById("welcomeName");
+  if(absen&&siswa[absen]){nama.value=siswa[absen];welcome.textContent=siswa[absen]}
+  else{nama.value="";welcome.textContent="Peserta Didik!"}
+}
+
+/* ---------- membaca & menyimpan jawaban ---------- */
+function getJawaban(i){
+  const form=document.getElementById("examForm");
+  if(i<=20){
+    const c=form.querySelector(`input[name="q${i}"]:checked`);
+    return c?c.value:"";
+  }
+  if(i<=25){
+    return Array.from(form.querySelectorAll(`input[name="q${i}"]:checked`)).map(e=>e.value);
+  }
+  return form.querySelector(`textarea[name="q${i}"]`).value;
+}
+
+function sudahDijawab(i){
+  const j=getJawaban(i);
+  if(Array.isArray(j))return j.length>0;
+  return String(j).trim()!=="";
+}
+
+function updateProgress(){
+  let answered=0;
+  for(let i=1;i<=30;i++)if(sudahDijawab(i))answered++;
+  document.getElementById("progressText").textContent=`${answered} / 30 soal terjawab`;
+  document.getElementById("progressFill").style.width=(answered/30*100)+"%";
+}
+
+function simpanJawaban(){
+  if(!absenAktif)return;
+  const data={};
+  for(let i=1;i<=30;i++)data[`q${i}`]=getJawaban(i);
+  simpan(kunciLS("jawab",absenAktif),JSON.stringify(data));
+}
+
+function pulihkanJawaban(absen){
+  const raw=ambil(kunciLS("jawab",absen));
+  if(!raw)return;
+  let data;
+  try{data=JSON.parse(raw)}catch(e){return}
+  const form=document.getElementById("examForm");
+  for(let i=1;i<=20;i++){
+    if(data[`q${i}`]){
+      const el=form.querySelector(`input[name="q${i}"][value="${data[`q${i}`]}"]`);
+      if(el)el.checked=true;
+    }
+  }
+  for(let i=21;i<=25;i++){
+    if(Array.isArray(data[`q${i}`])){
+      data[`q${i}`].forEach(v=>{
+        const el=form.querySelector(`input[name="q${i}"][value="${v}"]`);
+        if(el)el.checked=true;
+      });
+    }
+  }
+  for(let i=26;i<=30;i++){
+    const ta=form.querySelector(`textarea[name="q${i}"]`);
+    if(ta&&typeof data[`q${i}`]==="string")ta.value=data[`q${i}`];
+  }
+}
+
+function bersihkanFormUjian(){
+  document.getElementById("examForm").reset();
+  document.getElementById("examForm").querySelectorAll("textarea").forEach(t=>t.value="");
+  updateProgress();
+}
+
+function onJawabanBerubah(){
+  if(!ujianAktif)return;
+  updateProgress();
+  simpanJawaban();
+}
+
+/* ---------- mulai ujian ---------- */
+function mulaiUjian(){
+  const absen=document.getElementById("absen").value;
+  const nama=document.getElementById("nama").value;
+  if(!absen){alert("Silakan pilih No. Absen terlebih dahulu.");return}
+  if(!nama){alert("Nama belum muncul.");return}
+
+  absenAktif=absen;
+
+  // Timer mulai saat pertama kali menekan MULAI, lalu tersimpan
+  // sehingga refresh tidak mengulang waktu.
+  let mulai=Number(ambil(kunciLS("mulai",absen))||0);
+  if(!mulai){
+    mulai=Date.now();
+    simpan(kunciLS("mulai",absen),String(mulai));
+  }
+  deadline=mulai+DURASI_MS;
+
+  pulihkanJawaban(absen);
+
+  document.getElementById("startPage").classList.remove("active");
+  document.getElementById("resultPage").classList.remove("active");
+  document.getElementById("examPage").classList.add("active");
+  ujianAktif=true;
+  sedangMengumpulkan=false;
+  updateProgress();
+  mulaiTimer();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function kembaliKeAwal(){
+  document.getElementById("resultPage").classList.remove("active");
+  document.getElementById("examPage").classList.remove("active");
+  document.getElementById("startPage").classList.add("active");
+  document.getElementById("absen").value="";
+  document.getElementById("nama").value="";
+  document.getElementById("welcomeName").textContent="Peserta Didik!";
+  bersihkanFormUjian();
+  dataKirim=null;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ---------- timer ---------- */
+function formatWaktu(ms){
+  const s=Math.max(0,Math.floor(ms/1000));
+  const h=Math.floor(s/3600), m=Math.floor(s%3600/60), d=s%60;
+  return [h,m,d].map(x=>String(x).padStart(2,"0")).join(":");
+}
+
+function tick(){
+  const sisa=deadline-Date.now();
+  const el=document.getElementById("timer");
+  if(sisa<=0){
+    el.textContent="00:00:00";
+    clearInterval(timerId);
+    if(!sedangMengumpulkan)kumpulkanUjian(true);
+    return;
+  }
+  el.textContent=formatWaktu(sisa);
+  el.classList.toggle("kritis",sisa<=5*60*1000);
+}
+
+function mulaiTimer(){
+  if(timerId)clearInterval(timerId);
+  tick();
+  timerId=setInterval(tick,1000);
+}
+
+/* ---------- penilaian ---------- */
+function skorPGK(jawab,kunci){
+  if(!Array.isArray(jawab)||jawab.length===0)return 0;
+  if(jawab.length>2)return 0;
+  const salah=jawab.filter(x=>!kunci.includes(x)).length;
+  const kurang=kunci.filter(x=>!jawab.includes(x)).length;
+  const error=salah+kurang;
+  if(error===0)return 4;
+  if(error===1)return 2;
+  return 0;
+}
+
+function skorUraian(teks,rubrik){
+  const t=(teks||"").toLowerCase().replace(/\s+/g," ").trim();
+  if(!t)return 0;
+  const cocok=rubrik.filter(r=>r.test(t)).length;
+  if(cocok===rubrik.length)return 4;
+  if(cocok>=Math.ceil(rubrik.length/2))return 2;
+  return 1;
+}
+
+function hitungNilai(){
+  let pgBenar=0;
+  for(let i=1;i<=20;i++){
+    if(getJawaban(i)===kunciPG[`q${i}`])pgBenar++;
+  }
+  const nilaiPG=pgBenar*3;
+
+  let nilaiPGK=0;
+  let pgkBenar=0;
+  for(let i=21;i<=25;i++){
+    const skor=skorPGK(getJawaban(i),kunciPGK[`q${i}`]);
+    nilaiPGK+=skor;
+    if(skor===4)pgkBenar++;
+  }
+
+  let nilaiUraian=0;
+  for(let i=26;i<=30;i++){
+    nilaiUraian+=skorUraian(getJawaban(i),RUBRIK_URAIAN[`q${i}`]);
+  }
+
+  return {
+    pgBenar,nilaiPG,nilaiPGK,pgkBenar,nilaiUraian,
+    nilaiAkhir:nilaiPG+nilaiPGK+nilaiUraian
+  };
+}
+
+async function kumpulkanUjian(otomatis=false){
+  if(sedangMengumpulkan)return;
+  if(!otomatis){
+    const yakin=confirm("Apakah kamu yakin ingin mengumpulkan jawaban? Setelah dikumpulkan, jawaban tidak dapat diubah.");
+    if(!yakin)return;
+  }
+  sedangMengumpulkan=true;
+  ujianAktif=false;
+  if(timerId)clearInterval(timerId);
+
+  const absen=absenAktif;
+  const nama=document.getElementById("nama").value;
+  const hasil=hitungNilai();
+
+  const jawabanObj={};
+  for(let i=1;i<=30;i++){
+    const j=getJawaban(i);
+    jawabanObj[`soal_${i}`]=Array.isArray(j)?j.join(","):j;
+  }
+
+  dataKirim={
+    nama_siswa:nama,
+    no_absen:absen,
+    kelas_fase:"IV / B",
+    mata_pelajaran:MAPEL,
+    jenis_ujian:"Sumatif Akhir Semester Ganjil 2026/2027",
+    waktu_submit:new Date().toLocaleString("id-ID",{timeZone:"Asia/Jakarta"}),
+    status:otomatis?"Dikumpulkan otomatis (waktu habis)":"Dikumpulkan manual",
+    nilai_akhir:hasil.nilaiAkhir,
+    nilai_pg:hasil.nilaiPG,
+    nilai_pgk:hasil.nilaiPGK,
+    nilai_uraian:hasil.nilaiUraian,
+    pilihan_ganda_benar:`${hasil.pgBenar}/20`,
+    pgk_benar_penuh:`${hasil.pgkBenar}/5`,
+    jawaban:JSON.stringify(jawabanObj)
+  };
+
+  document.getElementById("examPage").classList.remove("active");
+  document.getElementById("resultPage").classList.add("active");
+  document.getElementById("resultName").textContent=`${nama} • No. Absen ${absen}`;
+  document.getElementById("finalScore").textContent=hasil.nilaiAkhir;
+  document.getElementById("pgBenar").textContent=hasil.pgBenar;
+  document.getElementById("nilaiPG").textContent=hasil.nilaiPG;
+  document.getElementById("pgkNilai").textContent=hasil.nilaiPGK;
+  document.getElementById("uraianNilai").textContent=hasil.nilaiUraian;
+  buatReview();
+  window.scrollTo({top:0,behavior:"smooth"});
+
+  await kirimKeGuru();
+}
+
+async function kirimKeGuru(){
+  const absen=absenAktif;
+  try{
+    const res=await fetch(ENDPOINT_NILAI,{
+      method:"POST",
+      headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify(dataKirim)
+    });
+    if(!res.ok)throw new Error("HTTP "+res.status);
+    const hasil=await res.json();
+    if(!hasil.ok)throw new Error("Server menolak data");
+    // Bersihkan sisa ujian di perangkat supaya bisa mengulang dari awal
+    hapus(kunciLS("mulai",absen));
+    hapus(kunciLS("jawab",absen));
+    document.getElementById("pesanGagal").style.display="none";
+  }catch(error){
+    console.log("Pengiriman gagal:",error);
+    sedangMengumpulkan=false;
+    document.getElementById("pesanGagal").style.display="block";
+  }
+}
+
+function kirimUlang(){
+  if(!dataKirim)return;
+  sedangMengumpulkan=true;
+  kirimKeGuru();
+}
+
+function buatReview(){
+  const review=document.getElementById("review");
+  review.innerHTML="";
+  for(let i=1;i<=20;i++){
+    const j=getJawaban(i);
+    const div=document.createElement("div");
+    div.className="review-item";
+    div.innerHTML=`<strong>Soal ${i}</strong>
+<p>Jawaban kamu: <strong>${j||"Tidak dijawab"}</strong></p>`;
+    review.appendChild(div);
+  }
+  for(let i=21;i<=25;i++){
+    const j=getJawaban(i);
+    const skor=skorPGK(j,kunciPGK[`q${i}`]);
+    const div=document.createElement("div");
+    div.className="review-item";
+    div.innerHTML=`<strong>Soal ${i}</strong>
+<p>Jawaban kamu: <strong>${j.length?j.join(", "):"Tidak dijawab"}</strong></p>
+<p>Nilai: ${skor} / 4</p>`;
+    review.appendChild(div);
+  }
+  for(let i=26;i<=30;i++){
+    const j=getJawaban(i);
+    const skor=skorUraian(j,RUBRIK_URAIAN[`q${i}`]);
+    const div=document.createElement("div");
+    div.className="review-item";
+    div.innerHTML=`<strong>Soal ${i}</strong><p>Jawaban kamu: <strong>${j.trim()?j:"Tidak dijawab"}</strong></p><p>Nilai: ${skor} / 4</p>`;
+    review.appendChild(div);
+  }
+}
+
+/* ---------- mode ujian ketat ---------- */
+function tampilkanPeringatanKeamanan(){
+  const w=document.getElementById("securityWarning");
+  if(!w)return;
+  w.style.display="block";
+  clearTimeout(window.__warningTimer);
+  window.__warningTimer=setTimeout(()=>{w.style.display="none"},5000);
+}
+
+function kunciUjian(){
+  ujianTerkunci=true;
+  document.getElementById("securityOverlay").style.display="flex";
+  document.getElementById("examForm").querySelectorAll("input, textarea, button").forEach(el=>{el.disabled=true});
+  document.body.style.overflow="hidden";
+}
+
+function bukaDenganPassword(){
+  const password=document.getElementById("guruPassword").value;
+  const error=document.getElementById("passwordError");
+  if(password!==PASSWORD_GURU){
+    error.style.display="block";
+    return;
+  }
+  ujianTerkunci=false;
+  document.getElementById("securityOverlay").style.display="none";
+  document.getElementById("guruPassword").value="";
+  error.style.display="none";
+  document.getElementById("examForm").querySelectorAll("input, textarea, button").forEach(el=>{el.disabled=false});
+  document.body.style.overflow="";
+  updateProgress();
+}
+
+function deteksiKeluarHalaman(){
+  if(!ujianAktif||ujianTerkunci||sedangMengumpulkan)return;
+  if(document.visibilityState==="hidden"){
+    kunciUjian();
+  }else{
+    tampilkanPeringatanKeamanan();
+  }
+}
+
+document.addEventListener("visibilitychange",deteksiKeluarHalaman);
+
+document.addEventListener("contextmenu",e=>{if(ujianAktif)e.preventDefault()});
+["copy","cut","paste"].forEach(ev=>{
+  document.addEventListener(ev,e=>{if(ujianAktif)e.preventDefault()});
+});
+document.addEventListener("keydown",e=>{
+  if(!ujianAktif)return;
+  const key=e.key.toLowerCase();
+  if(e.ctrlKey||e.metaKey||key==="f12")e.preventDefault();
+});
+
+window.addEventListener("beforeunload",e=>{
+  if(ujianAktif&&!ujianTerkunci&&!sedangMengumpulkan){
+    e.preventDefault();
+    e.returnValue="";
+  }
+});
+
+document.addEventListener("change",onJawabanBerubah);
+document.addEventListener("input",onJawabanBerubah);
+</script>
+
+<div id="securityOverlay" style="display:none;position:fixed;inset:0;background:rgba(16,42,67,.97);z-index:99999;color:#fff;align-items:center;justify-content:center;text-align:center;padding:25px;">
+  <div style="max-width:520px;background:#fff;color:#172033;border-radius:18px;padding:28px;box-shadow:0 10px 40px rgba(0,0,0,.3)">
+    <div style="font-size:48px;margin-bottom:10px;">🔒</div>
+    <h2 style="margin:0 0 10px;color:#102a43;">UJIAN DIJEDA</h2>
+    <p style="line-height:1.6;margin:0 0 18px;">
+      Kamu keluar dari halaman ujian.
+      Minta izin Bu Guru, lalu masukkan password untuk melanjutkan.
+    </p>
+    <input id="guruPassword" type="password" placeholder="Masukkan password dari Bu Guru"
+      style="margin-bottom:10px;text-align:center;">
+    <button class="btn btn-primary" onclick="bukaDenganPassword()">LANJUTKAN UJIAN</button>
+    <p id="passwordError" style="display:none;color:#c0392b;font-weight:bold;margin:12px 0 0;">
+      Password salah.
+    </p>
+  </div>
+</div>
+
+</body>
+</html>
